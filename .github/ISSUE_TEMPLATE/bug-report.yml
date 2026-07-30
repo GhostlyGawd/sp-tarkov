@@ -1,0 +1,68 @@
+name: Conflict Forecast bug report
+description: Report a problem with Conflict Forecast.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run `spt hotzone report` when possible. Review the generated JSON file before attaching it.
+        Do not attach profiles, complete logs, game files, credentials, or personal paths.
+
+  - type: dropdown
+    id: report_status
+    attributes:
+      label: Diagnostic report
+      description: Tell us whether the sanitized report is available.
+      options:
+        - Attached below
+        - The report command failed
+        - I cannot access the report command
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Report attachment or command error
+      description: Drag the generated JSON file here, or provide the exact short error shown by the command.
+      placeholder: Attach the JSON report, or explain why it could not be created.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Give the smallest sequence that consistently shows the problem.
+      placeholder: |
+        1. Start the SPT server.
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect Conflict Forecast to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I reviewed the attachment and removed any information that I do not want to publish.
+          required: true
+        - label: I did not attach profiles, complete logs, proprietary game files, or credentials.
+          required: true

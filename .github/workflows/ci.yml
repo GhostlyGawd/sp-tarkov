@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+          cache: true
+          cache-dependency-path: |
+            src/ConflictForecast/packages.lock.json
+            tests/ConflictForecast.Tests/packages.lock.json
+
+      - name: Restore locked dependencies
+        run: dotnet restore ConflictForecast.sln --locked-mode
+
+      - name: Build release output
+        run: dotnet build ConflictForecast.sln -c Release --no-restore
+
+      - name: Run tests
+        run: dotnet test ConflictForecast.sln -c Release --no-build --no-restore
+
+      - name: Verify formatting
+        run: dotnet format ConflictForecast.sln --verify-no-changes --no-restore
+
+      - name: Verify privacy and persistence boundaries
+        shell: bash
+        run: |
+          set -eu
+          if grep -RInE 'HttpClient|WebRequest|Socket|ProfileService|SaveServer' \
+            src/ConflictForecast --include='*.cs' --exclude-dir=bin --exclude-dir=obj; then
+            exit 1
+          fi
+
+          unexpected_writers="$(
+            grep -RIlE 'File\.(Write|Append|Move|Delete)|new FileStream|Directory\.(Create|Delete)' \
+              src/ConflictForecast --include='*.cs' --exclude-dir=bin --exclude-dir=obj \
+              | grep -v '/Feedback/FeedbackReportWriter.cs' || true
+          )"
+          test -z "$unexpected_writers"
+
+      - name: Verify release layout
+        shell: bash
+        run: |
+          set -eu
+          actual="$(
+            find src/ConflictForecast/bin/Release/ConflictForecast \
+              -maxdepth 1 -type f -printf '%f\n' | sort | tr '\n' ' '
+          )"
+          test "$actual" = "ConflictForecast.dll config.json "

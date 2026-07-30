@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "seed": "conflict-forecast-v1",
+  "eligibleMaps": [
+    "Customs",
+    "Factory",
+    "GroundZero",
+    "Interchange",
+    "Lighthouse",
+    "Reserve",
+    "Shoreline",
+    "Streets",
+    "Woods"
+  ],
+  "bossChanceMultiplier": 1.5,
+  "airdropChanceMultiplier": 1.5,
+  "looseLootChanceMultiplier": 1.15,
+  "containerLootChanceMultiplier": 1.15
+}
