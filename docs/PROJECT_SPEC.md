@@ -3,7 +3,7 @@
 - Contract version: `0.1.0`
 - Target: stable SPT `4.0.x`
 - Reference implementation: SPT `4.0.13` packages
-- Status: development
+- Status: experimental prerelease
 
 ## Purpose
 
@@ -112,4 +112,4 @@ folder.
 - Compatibility claims for other mods or SPT prereleases.
 - Maintainer gameplay testing as a release gate.
 - Automatic telemetry, crash uploads, report uploads, or background report creation.
-- Publication, release automation, or repository-setting changes.
+- Automated release publication or repository-setting changes.

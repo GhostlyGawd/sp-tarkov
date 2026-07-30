@@ -4,7 +4,8 @@ Conflict Forecast is an experimental server mod for SPT 4.0.x. It selects one da
 increases that map's boss chance, airdrop chance, loose-loot chance, and container-loot chance.
 The player can choose the additional risk and opportunity or raid another map.
 
-Status: **development**. No public release or live-game compatibility claim exists yet.
+Status: **experimental prerelease**. Version `0.1.0` targets SPT 4.0.x. Live compatibility
+evidence comes from reviewed user reports; maintainers do not make a gameplay-test claim.
 
 ## Requirements
 
@@ -12,7 +13,19 @@ Status: **development**. No public release or live-game compatibility claim exis
 - .NET 9 SDK to build from source.
 - No client plugin or other mod dependency.
 
-## Build and install
+## Install
+
+Download `ConflictForecast-0.1.0.zip` from the GitHub prerelease. Extract its
+`ConflictForecast` directory to:
+
+```text
+<SPT>\user\mods
+```
+
+The installed directory must contain only `ConflictForecast.dll` and `config.json`. Restart the
+SPT server. Send `spt hotzone` to the Commando chat bot to see the active forecast.
+
+## Build from source
 
 ```text
 dotnet restore --locked-mode
@@ -25,7 +38,7 @@ Copy the generated `src/ConflictForecast/bin/Release/ConflictForecast` directory
 <SPT>\user\mods\ConflictForecast
 ```
 
-Restart the SPT server. Send `spt hotzone` to the Commando chat bot to see the active forecast.
+Restart the SPT server after copying the directory.
 
 ## Configuration
 
@@ -78,6 +91,7 @@ command fails, use the bug-report form without a report file.
 - [Contribution guidance](CONTRIBUTING.md)
 - [Initial implementation validation](docs/evidence/2026-07-29-validation.md)
 - [Historical SPT staging evidence](docs/evidence/2026-07-29-spt-staging.md)
+- [Release-readiness evidence](docs/evidence/2026-07-29-release-readiness.md)
 - [Current feedback workflow validation](docs/evidence/2026-07-29-feedback-workflow-validation.md)
 
 This repository has no license file. The source and mod metadata are `UNLICENSED`; no reuse
