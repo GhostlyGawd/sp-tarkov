@@ -92,6 +92,7 @@ command fails, use the bug-report form without a report file.
 - [Initial implementation validation](docs/evidence/2026-07-29-validation.md)
 - [Historical SPT staging evidence](docs/evidence/2026-07-29-spt-staging.md)
 - [Release-readiness evidence](docs/evidence/2026-07-29-release-readiness.md)
+- [Release closeout evidence](docs/evidence/2026-07-29-release-closeout.md)
 - [Current feedback workflow validation](docs/evidence/2026-07-29-feedback-workflow-validation.md)
 
 This repository has no license file. The source and mod metadata are `UNLICENSED`; no reuse

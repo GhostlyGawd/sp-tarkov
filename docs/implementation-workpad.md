@@ -20,12 +20,13 @@ classification remain deferred. Manual `0.1.0` prerelease publication is approve
 | No profile, network, telemetry, or background writes | Required | No such dependencies or calls | Source-boundary review and CI check | README, security policy | Verified locally |
 | SPT 4.0.13 build | Required | Pinned package references | Locked release build | README | Verified locally |
 | User-led live feedback | Operational observation | Report file and issue template | Deterministic fallback coverage | Support guide, issue template | Begins after publication; not an engineering gate |
-| Manual prerelease package | Owner-approved operation | Top-level `ConflictForecast` directory with two release files | Archive layout, checksum, and clean extraction checks | README, release-readiness evidence | Approved; publication pending |
+| Manual prerelease package | Owner-approved operation | Top-level `ConflictForecast` directory with two release files | Archive layout, checksum, and clean extraction checks | README, release evidence | Published and verified as `v0.1.0` |
 | GitHub discoverability settings | Recommended | Not changed | Not applicable | README uses natural product terms | Reviewed; settings require separate authorization |
 | Repository licensing | Owner decision | `UNLICENSED` metadata | Build inspection | README | Reviewed; no license change authorized |
 
-Completion state: `self-contained`. The full deterministic validation matrix passed. User gameplay
-feedback is a post-release operational input, not a release gate. The evidence destination is
-`docs/evidence/2026-07-29-release-readiness.md`. Release publication is the external gate and the
-terminal action is `keep-open` until a closeout evidence change records and verifies the published
-assets. The unused `D:\SPT\ConflictForecast-Dev` staging directory remains untouched.
+Completion state: `closeout`. Release `v0.1.0` targets implementation commit `749ed7c0`. The
+published ZIP and checksum were downloaded from GitHub, and the checksum, archive paths, and
+extracted bytes passed verification. The evidence destination is
+`docs/evidence/2026-07-29-release-closeout.md`. User feedback remains a post-release operational
+input, not a release gate. The terminal action is closeout merge followed by passing merged-main
+CI. The unused `D:\SPT\ConflictForecast-Dev` staging directory remains untouched.
