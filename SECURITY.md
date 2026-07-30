@@ -2,7 +2,8 @@
 
 ## Supported state
 
-Conflict Forecast has no released version. Security reports currently apply to the `main` branch.
+Security reports apply to the `0.1.0` prerelease and the `main` branch. Version `0.1.0` targets
+stable SPT 4.0.x and uses SPT 4.0.13 packages as its reference build.
 
 ## Data boundary
 
